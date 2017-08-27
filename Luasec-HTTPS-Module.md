@@ -101,7 +101,7 @@ reqt.sink = ltn12.sink.table(result_table)
 local result, code, headers, status = https.request(reqt)\
 ```
 
-Here is a complete example with the `proxy` parameter set. It prints out the entire HTML received. 
+Here is a complete example with the `proxy` parameter set. It prints out the entire HTML received for different cases. 
 
 ```
 local https = require("ssl.https")
@@ -114,6 +114,7 @@ local function doreq(url)
 	  redirect = true,
 	  target = {},
 	  proxy = "http://172.28.128.1:4444",
+          -- unsaferedirect = true, -- uncomment this line when testing the security case
 	}
 	reqt.sink = ltn12.sink.table(result_table)
 
@@ -124,6 +125,13 @@ local function doreq(url)
 	print(result)
 	return result, code, headers, status
 end
- 
+-- local result, code, headers, status = doreq("http://example.com")--simple http 
+-- local result, code, headers, status = doreq("http://goo.gl/tBfqNu") -- http --> http redirect
+
+-- local result, code, headers, status = doreq("https://example.com") --simple https
+local result, code, headers, status = doreq("https://google.com")  -- https --> https redirect
+
+-- local result, code, headers, status = doreq("http://goo.gl/UBCUc5")  -- http --> https redirect
+-- local result, code, headers, status = doreq("https://goo.gl/tBfqNu")  -- https --> http security test case 
 
 ```
