@@ -1,4 +1,4 @@
-The HTTP/2 module (http2.lua) of Luasec was part of the project I worked on during GSoC'17. The RFC followed can be found [here](http://httpwg.org/specs/rfc7540.html). I also took a lot of template code from lua-http which can be found [here](github.com/daurnimator/lua-http/). The HTTP/2 module right now can be used for basic tasks and is a work in progress. 
+The HTTP/2 module (http2.lua) of Luasec was part of the project I worked on during GSoC'17. The RFC followed can be found [here](http://httpwg.org/specs/rfc7540.html). I also took a lot of template code from lua-http which can be found [here](https://github.com/daurnimator/lua-http/). The HTTP/2 module right now can be used for basic tasks and is a work in progress. 
 
 The default settings is initialised in the beginning of the stream module. It contains a set of variables which are assigned according to this [spec](http://httpwg.org/specs/rfc7540.html#SettingValues). 
 
